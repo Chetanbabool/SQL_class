@@ -1,0 +1,4 @@
+CREATE DATABASE sample_db; 
+CREATE DATABASE SAMPLE_DB; 
+USE sample_db;
+DROP DATABASE sample_db1;
