@@ -1,0 +1,62 @@
+CREATE DATABASE cont;
+USE cont;
+
+-- create table practice(
+-- 	P_id int UNIQUE,
+--     p_name varchar(55),
+--     phone_no varchar(11),
+--     address varchar(55)
+-- );
+
+-- INSERT INTO practice VALUES (1,"Monika Devi","7418529632","Taragarh");
+-- INSERT INTO practice VALUES(2,"Radhika","","");
+-- INSERT INTO practice (P_id,p_name) VALUES (3,"Tania");
+
+-- INSERT INTO practice(P_id,phone_no,address) VALUES(4,"7896541230","Gurdaspur");
+
+-- SELECT * FROM practice;
+
+-- TRUNCATE TABLE practice;
+
+-- ALTER TABLE practice
+-- MODIFY p_name varchar(55) NOT NULL;
+
+
+-- CREATE TABLE conts(
+-- 	p_name varchar(55) NOT NULL,
+--     adress varchar(55)
+-- );
+
+-- insert into conts (adress) values('chd');
+-- insert into conts (p_name) values('chetan',"");
+-- SELECT * FROM conts;
+
+-- create table sample(
+-- 	name_p varchar(55),
+-- 	age int
+-- );
+
+-- create table sample1(
+-- 	name_p varchar(55),
+-- 	age int CHECK (Age >= 18)
+-- );
+
+-- insert into sample values('chetan',17);
+-- insert into sample1 values('chetan',18);
+
+
+create table trg_area(
+	s_rollno int UNIQUE,
+	s_name varchar(55) NOT NULL,
+    s_age  int,
+    address varchar(55) DEFAULT 'Taragarh'
+);
+
+insert into trg_area (s_rollno,s_name,s_age,address) values(1,"Monika Devi",18,'PTK');
+insert into trg_area values(4,"Radhika",19,"sdfghjk");
+
+insert into trg_area (s_rollno,s_name,s_age,address) values(3,"Monika Devi",18,'PTK');
+
+
+
+SELECT * FROM trg_area;
