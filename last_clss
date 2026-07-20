@@ -1,0 +1,126 @@
+use cb_db;
+show tables;
+SELECT * FROM employees;
+
+SELECT performance,count(*) from employees group by performance having count(*)>6; 
+
+SELECT emp_name,
+case
+when salary>50000 then 'rich'	
+when salary<80000 then 'average'
+else 'poor'
+end
+from employees;
+
+
+
+SELECT emp_name from employees where salary = any(SELECT salary from employees);
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+CREATE TABLE employees1 (
+    emp_id INT PRIMARY KEY, 
+    emp_name VARCHAR(50),
+    salary INT,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+);
+
+INSERT INTO departments VALUES
+(1, 'HR'),
+(2, 'IT'),
+(3, 'Sales'),
+(4, 'Marketing');
+
+INSERT INTO employees1 VALUES
+(101, 'Rahul', 50000, 1),
+(102, 'Priya', 60000, 2),
+(103, 'Aman', 45000, 2),
+(104, 'Neha', 70000, 3),
+(105, 'Rohit', 55000, NULL);
+
+
+-- 40000 - 50000 ----> poor
+-- 50000-65000-----> Average
+-- 65000----> Rich
+SELECT * FROM employees;
+
+
+SELECT emp_name,department,salary,
+CASE 
+WHEN salary>65000 then 'rich'
+WHEN salary<65000 and salary>50000 then 'average'
+ELSE 'Poor'
+END
+FROM employees;
+
+
+CREATE DATABASE amazon_db;
+
+USE amazon_db;
+
+CREATE TABLE shopping_info(
+	c_id INT PRIMARY KEY,
+    product VARCHAR (100),
+    price decimal
+);
+
+describe shopping_info;
+
+CREATE TABLE user_info(
+	user_id INT PRIMARY KEY,
+    user_name VARCHAR(55),
+    phone_no varchar(11),
+    c_id int,
+    FOREIGN KEY (c_id) REFERENCES shopping_info(c_id)
+);
+
+INSERT INTO shopping_info VALUES(5,"Light",10000.0),
+(6,"IPhone 17",75000.0);
+
+SELECT * FROM shopping_info;
+
+INSERT INTO user_info VALUES (1,'Chetan Babool','786541230',1),
+(2,'Chetan Babool','786541230',1),
+(3,'Radhika Sharma','741582',2),
+(4,'Monika','786541230',3);
+
+
+SELECT * FROM user_info;
+
+SELECT 
+u.user_id,
+u.user_name,
+s.product,
+s.price
+FROM user_info u
+LEFT JOIN shopping_info s
+ON u.c_id = s.c_id;
+
+SELECT 
+u.user_id,
+u.user_name,
+s.product,
+s.price
+FROM user_info u
+RIGHT JOIN shopping_info s
+ON u.c_id = s.c_id;
+
+SELECT c_id from user_info
+UNION ALL	
+SELECT c_id from shopping_info;
+
+SELECT DISTINCT(department) from employees;
+
+SELECT * FROM employees;
+
+SELECT job_type,count(*) from employees group by job_type;
+
+
+-- JOINS 
+-- UNION 
+-- WHEN ,then  case
+-- WHERE
+-- filter 
